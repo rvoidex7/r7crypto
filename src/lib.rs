@@ -65,3 +65,26 @@ mod web;
 pub use crypto::{AvalancheAnalyzer, KeyedStreamCipher, StreamCipher};
 pub use entropy::{EntropySource, SourceKind, SystemEntropy};
 pub use quality::{NistTests, QualityMetrics, QualityReport};
+
+/// Android entry point. `GameActivity` calls this on its native thread with the
+/// application handle that `eframe`/`winit` need to build the event loop.
+///
+/// The Rust core and the egui UI are unchanged: this only constructs the same
+/// `R7CryptoApp` used on desktop and web. stderr is redirected to logcat by
+/// `android-activity`, so no extra logging crate is needed.
+#[cfg(all(feature = "gui", target_os = "android"))]
+#[unsafe(no_mangle)]
+fn android_main(app: winit::platform::android::activity::AndroidApp) {
+    let options = eframe::NativeOptions {
+        android_app: Some(app),
+        ..Default::default()
+    };
+
+    if let Err(err) = eframe::run_native(
+        "r7 Crypto Lab",
+        options,
+        Box::new(|_cc| Ok(Box::new(crate::viz::R7CryptoApp::default()))),
+    ) {
+        eprintln!("r7crypto: eframe failed on Android: {err}");
+    }
+}

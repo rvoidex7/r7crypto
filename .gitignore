@@ -22,9 +22,24 @@ Thumbs.db
 *.dll
 *.so
 *.dylib
+*.apk
+*.aab
 
 # Test outputs
 *.log
+
+# Android / Gradle
+/android/.gradle/
+/android/**/build/
+/android/local.properties
+/android/app/src/main/jniLibs/
+
+# Signing and store credentials — never commit these
+*.jks
+*.keystore
+*.pepk
+*.p12
+/android/fastlane/*.json
 
 # Others
 # Private development notes, kept local on purpose.

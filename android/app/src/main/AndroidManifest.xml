@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/R7Theme">
+
+        <!--
+          The host only applies system-bar/cutout insets. GameActivity reads
+          android.app.lib_name itself and loads libr7crypto.so; egui draws the UI.
+        -->
+        <activity
+            android:name=".R7CryptoGameActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|screenLayout|smallestScreenSize"
+            android:exported="true"
+            android:label="@string/app_name">
+
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="r7crypto" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -24,6 +24,9 @@ echo "== wasm type-check =="
 cargo check --lib --bins --target wasm32-unknown-unknown --all-features --locked
 cargo check --lib --target wasm32-unknown-unknown --no-default-features --features gui --locked
 
+echo "== android target check =="
+./scripts/check-android.sh
+
 echo "== browser runtime smoke (Trunk build) =="
 node scripts/wasm-smoke.mjs --self-test
 trunk build --release

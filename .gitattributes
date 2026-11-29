@@ -1,0 +1,7 @@
+# Android wrapper and sources are stored with LF in Git. The Windows batch
+# script is checked out with CRLF so cmd.exe keeps working. Binary assets are
+# left untouched.
+/android/** text eol=lf
+/android/**/*.bat text eol=crlf
+/android/**/*.png -text
+/android/**/*.jar -text

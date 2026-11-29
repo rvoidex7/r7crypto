@@ -109,6 +109,32 @@ jobs:
           CLIPPY_CONF_DIR: ci/wasm-clippy
         run: cargo clippy --lib --target wasm32-unknown-unknown --no-default-features --features gui --locked -- -D warnings -D clippy::disallowed_methods
 
+  android:
+    name: Check (Android)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # The native GameActivity glue is compiled by cc-rs, so checking the
+      # Rust target needs a real NDK even though no APK is built yet.
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 ndk;28.2.13676358'
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+          components: clippy
+
+      - name: Cache cargo and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Type-check and lint the Android library
+        run: ./scripts/check-android.sh
+
   browser-smoke:
     name: Browser smoke (WASM)
     runs-on: ubuntu-latest
@@ -163,7 +189,7 @@ jobs:
     name: Build web artifact
     # Only build the deployable artifact on main pushes. Pull requests still run
     # all checks above, but never produce a Pages artifact.
-    needs: [test, lint, wasm, browser-smoke, windows]
+    needs: [test, lint, wasm, android, browser-smoke, windows]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30

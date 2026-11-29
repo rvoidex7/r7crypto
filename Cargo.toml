@@ -27,9 +27,14 @@ statrs = "0.19"
 
 # GUI (optional)
 egui = { version = "0.37", optional = true }
+# `android-game-activity` is target-scoped inside eframe/winit: it only adds the
+# Android Activity glue on Android and is inert on desktop and wasm. It must be
+# enabled for the `aarch64-linux-android` type-check; `accesskit` is compatible
+# with GameActivity but not with `android-native-activity`.
 eframe = { version = "0.37", optional = true, default-features = false, features = [
     "glow",
     "accesskit",
+    "android-game-activity",
     "clipboard",
     "default_fonts",
     "links",
@@ -37,9 +42,20 @@ eframe = { version = "0.37", optional = true, default-features = false, features
     "wayland",
     "x11",
 ] }
+
 # Decodes the bundled PNG icon into RGBA for the window icon and header.
 image = { version = "0.25", optional = true, default-features = false, features = [
     "png",
+] }
+
+# Needed only to name the AndroidApp type passed to android_main. Cargo already
+# compiles this exact winit version through eframe, so this adds no new backend.
+# This table must stay after the general dependencies: in TOML, every later key
+# would otherwise be scoped to Android too.
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { version = "0.30.13", default-features = false, features = [
+    "android-game-activity",
+    "rwh_06",
 ] }
 
 [dev-dependencies]
