@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Android: a minimal `GameActivity`/Gradle shell runs the existing Rust core and
+  egui UI as `libr7crypto.so` for `arm64-v8a` and `x86_64`. `scripts/build-android.sh`
+  and `scripts/check-android.sh` share a pinned NDK environment, so the 16 KB
+  native build and the target check use the same toolchain. Host-side
+  system-bar/cutout insets keep the egui surface inside the safe area; no UI code
+  was duplicated. Local APK and unsigned `.aab` outputs are not published yet.
+
+### Changed
+- `.gitattributes` now sets a repo-wide LF baseline with explicit rules for
+  scripts, batch wrappers and binary assets.
+
+### Fixed
+- The Android CI check resolves the pinned NDK before the runner's older
+  `ANDROID_NDK_HOME` default, and CI-invoked scripts are marked executable in
+  the Git index.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

@@ -71,7 +71,8 @@ pub use quality::{NistTests, QualityMetrics, QualityReport};
 ///
 /// The Rust core and the egui UI are unchanged: this only constructs the same
 /// `R7CryptoApp` used on desktop and web. stderr is redirected to logcat by
-/// `android-activity`, so no extra logging crate is needed.
+/// `android-activity`, so no extra logging crate is needed. See
+/// [how the crate is reused](https://rvoidex7.github.io/r7notes/Projects/r7crypto/Android-Build#how-the-existing-crate-is-reused).
 #[cfg(all(feature = "gui", target_os = "android"))]
 #[unsafe(no_mangle)]
 fn android_main(app: winit::platform::android::activity::AndroidApp) {

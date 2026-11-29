@@ -1,7 +1,15 @@
-# Android wrapper and sources are stored with LF in Git. The Windows batch
-# script is checked out with CRLF so cmd.exe keeps working. Binary assets are
-# left untouched.
-/android/** text eol=lf
-/android/**/*.bat text eol=crlf
-/android/**/*.png -text
-/android/**/*.jar -text
+# Repo-wide baseline: Git stores text as LF; Windows checkouts may use CRLF.
+* text=auto
+
+# Scripts must stay LF on every platform so Linux CI can execute them.
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Windows batch wrappers need CRLF for cmd.exe.
+*.bat text eol=crlf
+
+# Never rewrite binaries.
+*.png binary
+*.ico binary
+*.icns binary
+*.jar binary

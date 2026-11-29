@@ -35,8 +35,10 @@ Open <https://rvoidex7.github.io/r7crypto/> — no installation needed. A note c
 
 Every release has Linux (`.tar.gz`) and Windows (`.zip`) builds on the
 [releases page](https://github.com/rvoidex7/r7crypto/releases). Unzip and run
-`r7crypto` / `r7crypto.exe`; no Rust toolchain is needed. Android builds will
-appear here when that platform ships.
+`r7crypto` / `r7crypto.exe`; no Rust toolchain is needed. The Android build
+lives in the repository and is documented in
+[Android Build](https://rvoidex7.github.io/r7notes/Projects/r7crypto/Android-Build),
+but no store build is published yet.
 
 ### Build from source
 

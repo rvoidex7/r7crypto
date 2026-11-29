@@ -19,6 +19,9 @@ import com.google.androidgamesdk.GameActivity;
  * when the window already excludes the bars, the insets are zero and nothing
  * changes. GameActivity then reports the smaller SurfaceView rect to winit,
  * so touch coordinates stay aligned with the rendered frame.
+ *
+ * <p>Platform rationale:
+ * <a href="https://rvoidex7.github.io/r7notes/Android/Rust-and-Egui#three-different-sdk-levels">Rust and egui on Android</a>.
  */
 public final class R7CryptoGameActivity extends GameActivity {
     @Override
