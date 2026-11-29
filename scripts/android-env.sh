@@ -5,13 +5,16 @@
 # Keep this in sync with ndkVersion in android/app/build.gradle.kts.
 pinned_ndk="28.2.13676358"
 android_sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-android_ndk="${ANDROID_NDK_HOME:-}"
-if [[ -z "$android_ndk" && -n "$android_sdk" ]]; then
-  if [[ -d "$android_sdk/ndk/$pinned_ndk" ]]; then
-    android_ndk="$android_sdk/ndk/$pinned_ndk"
-  else
-    android_ndk="$(find "$android_sdk/ndk" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1)"
-  fi
+android_ndk=""
+# Prefer the pinned SDK path. CI runners set ANDROID_NDK_HOME to their
+# preinstalled NDK (often r27), which would silently override the installed
+# r28 and fail the 16 KB check.
+if [[ -n "$android_sdk" && -d "$android_sdk/ndk/$pinned_ndk" ]]; then
+  android_ndk="$android_sdk/ndk/$pinned_ndk"
+elif [[ -n "${ANDROID_NDK_HOME:-}" && -d "$ANDROID_NDK_HOME" ]]; then
+  android_ndk="$ANDROID_NDK_HOME"
+elif [[ -n "$android_sdk" ]]; then
+  android_ndk="$(find "$android_sdk/ndk" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1)"
 fi
 if [[ -z "$android_ndk" || ! -d "$android_ndk" ]]; then
   echo "Android NDK not found. Set ANDROID_NDK_HOME or install NDK r28+." >&2
