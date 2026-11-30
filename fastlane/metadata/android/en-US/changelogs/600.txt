@@ -1,0 +1,4 @@
+Added: Hash deep links such as #/learn/nist-frequency, so a note can open the exact screen and lesson instead of just the app. The web bootstrap reads the fragment; malformed fragments leave the default screen in place.
+Added: Header links to crypto notes, project docs and the repository. Every screen also links to its exact background note and the precise source range that implements it. The notes link back to the same…
+
+Full notes: https://github.com/rvoidex7/r7crypto/blob/v0.6.0/CHANGELOG.md

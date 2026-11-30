@@ -30,7 +30,7 @@ CI is authoritative; the script is the local mirror. The wasm-only guard rejects
 
 ## Development setup
 
-Rust stable (edition 2021) and Git are enough for the native app. Web work additionally needs the `wasm32-unknown-unknown` target, `trunk`, Node 22+ and a Chromium binary (`CHROME_BIN` if it is not in a standard location).
+Rust stable (edition 2021), Git and Node 22+ cover the native app and the full local gate. Web work additionally needs the `wasm32-unknown-unknown` target, `trunk` and a Chromium binary (`CHROME_BIN` if it is not in a standard location).
 
 ```bash
 git clone https://github.com/rvoidex7/r7crypto.git
@@ -45,6 +45,10 @@ cargo run --release
 - Write documentation comments for public APIs.
 - Every new feature gets its own tests covering input, button, output format, error state and determinism; UI changes also get a headless 360×800 render check and a human UX review. See [Architecture](https://rvoidex7.github.io/r7notes/Projects/r7crypto/Architecture).
 - New crates are added with the feature that needs them, not before — see [Dependencies](https://rvoidex7.github.io/r7notes/Projects/r7crypto/Dependencies).
+
+### Release notes
+
+`CHANGELOG.md` is the only source for release and store notes. Do not edit `fastlane/metadata/android/*/changelogs/` by hand: `scripts/generate-store-metadata.mjs` derives those files, and its `--check` mode in CI rejects drift. Only Keep a Changelog's user-facing sections (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) are copied; internal sections such as `### Tests` are not. The result stays within 500 Unicode characters and ends with a tag-pinned "Full notes" link.
 
 Commit messages use imperative present tense and a first line under 72 characters, for example `feat: add step-by-step XOR visualization` or `fix: correct entropy calculation for edge cases`.
 
@@ -63,7 +67,8 @@ r7crypto/
 ├── index.html       Trunk page for the web build
 ├── Trunk.toml       Web build configuration
 ├── examples/        Runnable API examples
-├── scripts/         Local gate and browser smoke test
+├── scripts/         Local gate, browser smoke and store-metadata generator
+├── fastlane/        Generated store metadata (Play and F-Droid)
 └── tests/           Integration and headless UI tests
 ```
 

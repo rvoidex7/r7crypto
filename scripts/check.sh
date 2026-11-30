@@ -27,6 +27,10 @@ cargo check --lib --target wasm32-unknown-unknown --no-default-features --featur
 echo "== android target check =="
 ./scripts/check-android.sh
 
+echo "== store metadata =="
+node --test scripts/generate-store-metadata.test.mjs
+node scripts/generate-store-metadata.mjs --check
+
 echo "== browser runtime smoke (Trunk build) =="
 node scripts/wasm-smoke.mjs --self-test
 trunk build --release
