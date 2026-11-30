@@ -7,22 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-30
+
 ### Added
-- Android: a minimal `GameActivity`/Gradle shell runs the existing Rust core and
-  egui UI as `libr7crypto.so` for `arm64-v8a` and `x86_64`. `scripts/build-android.sh`
-  and `scripts/check-android.sh` share a pinned NDK environment, so the 16 KB
-  native build and the target check use the same toolchain. Host-side
-  system-bar/cutout insets keep the egui surface inside the safe area; no UI code
-  was duplicated. Local APK and unsigned `.aab` outputs are not published yet.
+- Android: the existing Rust core and egui UI run as `libr7crypto.so` for
+  `arm64-v8a` and `x86_64`, with 16 KB native alignment and safe-area insets.
+- The header links the privacy policy: no data collection, no permissions.
 
 ### Changed
-- `.gitattributes` now sets a repo-wide LF baseline with explicit rules for
-  scripts, batch wrappers and binary assets.
+- `.gitattributes` sets a repo-wide LF baseline.
 
 ### Fixed
-- The Android CI check resolves the pinned NDK before the runner's older
-  `ANDROID_NDK_HOME` default, and CI-invoked scripts are marked executable in
-  the Git index.
+- Android CI prefers the pinned NDK and marks its scripts executable.
 
 ## [0.6.0] - 2026-11-28
 
@@ -264,7 +260,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/rvoidex7/r7crypto/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/rvoidex7/r7crypto/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/rvoidex7/r7crypto/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/rvoidex7/r7crypto/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/rvoidex7/r7crypto/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/rvoidex7/r7crypto/compare/v0.3.0...v0.4.0
