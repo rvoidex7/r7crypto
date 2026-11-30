@@ -37,9 +37,22 @@ Thumbs.db
 # Signing and store credentials — never commit these
 *.jks
 *.keystore
+*.bks
 *.pepk
 *.p12
-/android/fastlane/*.json
+*.pfx
+*.pem
+*.key
+*.pass
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+**/service-account*.json
+**/play-service-account*.json
+/fastlane/**/*.json
+/android/fastlane/**/*.json
 
 # Others
 # Private development notes, kept local on purpose.
