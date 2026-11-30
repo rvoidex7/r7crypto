@@ -135,6 +135,26 @@ jobs:
       - name: Type-check and lint the Android library
         run: ./scripts/check-android.sh
 
+  metadata:
+    name: Check store metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # CHANGELOG.md is the only source; the Fastlane text is a generated
+      # artifact shared by Play, F-Droid and IzzyOnDroid.
+      - name: Test the metadata generator
+        run: node --test scripts/generate-store-metadata.test.mjs
+
+      - name: Check the generated changelog
+        run: node scripts/generate-store-metadata.mjs --check
+
   browser-smoke:
     name: Browser smoke (WASM)
     runs-on: ubuntu-latest
@@ -189,7 +209,7 @@ jobs:
     name: Build web artifact
     # Only build the deployable artifact on main pushes. Pull requests still run
     # all checks above, but never produce a Pages artifact.
-    needs: [test, lint, wasm, android, browser-smoke, windows]
+    needs: [test, lint, wasm, android, metadata, browser-smoke, windows]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
