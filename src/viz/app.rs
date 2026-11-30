@@ -18,9 +18,10 @@ const HEADER_ICON_SIZE: f32 = 40.0;
 
 /// Canonical entry points. The notes and the repository own these facts;
 /// the app only points at them, so the URLs stay in one place.
-const DOCS_URL: &str = "https://rvoidex7.github.io/r7notes/Projects/r7crypto";
-const CRYPTO_NOTES_URL: &str = "https://rvoidex7.github.io/r7notes/Cryptography";
+const DOCS_URL: &str = "https://rvoidex7.github.io/r7notes/projects/r7crypto";
+const CRYPTO_NOTES_URL: &str = "https://rvoidex7.github.io/r7notes/cryptography";
 const REPO_URL: &str = "https://github.com/rvoidex7/r7crypto";
+const PRIVACY_URL: &str = "https://rvoidex7.github.io/r7notes/projects/r7crypto/privacy";
 
 /// Per-screen links. Each screen names the exact note and the exact source
 /// range it implements, so a reader never has to hunt through an index.
@@ -389,7 +390,7 @@ impl R7CryptoApp {
         ui.heading("r7 Crypto Lab");
     }
 
-    /// The three outward links. They live on their own row so the header keeps
+    /// The four outward links. They live on their own row so the header keeps
     /// working at 360 px, where the source selector and bias slider already
     /// wrap onto separate lines.
     fn render_links(&self, ui: &mut egui::Ui) {
@@ -400,6 +401,8 @@ impl R7CryptoApp {
                 .on_hover_text("Architecture, decisions, build and roadmap");
             ui.hyperlink_to("Source", REPO_URL)
                 .on_hover_text("Repository, releases and source code");
+            ui.hyperlink_to("Privacy", PRIVACY_URL)
+                .on_hover_text("Privacy policy: no data collection, no permissions, offline");
         });
     }
 
