@@ -98,6 +98,7 @@ fn header_links_are_present_and_fit_360px() {
     harness.get_by_label("Crypto notes");
     harness.get_by_label("Project docs");
     harness.get_by_label("Source");
+    harness.get_by_label("Privacy");
 
     let root = harness.root();
     let pixels_per_point = harness.ctx.pixels_per_point();
