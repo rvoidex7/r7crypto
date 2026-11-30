@@ -1,0 +1,6 @@
+Added: Android: the existing Rust core and egui UI run as libr7crypto.so for arm64-v8a and x86_64, with 16 KB native alignment and safe-area insets.
+Added: The header links the privacy policy: no data collection, no permissions.
+Changed: .gitattributes sets a repo-wide LF baseline.
+Fixed: Android CI prefers the pinned NDK and marks its scripts executable.
+
+Full notes: https://github.com/rvoidex7/r7crypto/blob/v0.7.0/CHANGELOG.md
