@@ -7,20 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-02
+
 ### Added
-- A signed universal Android APK (`arm64-v8a` + `x86_64`) is built, verified
-  and attached to every tagged GitHub release by
-  `.github/workflows/build-android.yml`. The Play `.aab` remains a separate
-  Console upload.
-- Fastlane store metadata for Play and F-Droid: title, short and
-  full descriptions, 512×512 icon, feature graphic and phone screenshots.
+- A signed universal Android APK is built, verified and attached to every
+  tagged GitHub release. The Play `.aab` remains a Console upload.
+- Fastlane store metadata shared by Play and F-Droid:
+  descriptions, icon, feature graphic and screenshots.
+
+### Changed
+- The Android app label and store name are `r7crypto`; the in-app heading stays
+  `r7 Crypto Lab`.
+
+### Infrastructure
 - `.github/workflows/mirror-codeberg.yml` mirrors `main` and tags to Codeberg.
   GitHub stays authoritative; the push has no `--force`, so divergence fails
   visibly. Releases stay GitHub-only.
-
-### Changed
 - Android release artifacts disable Google's dependency-info blob, which
   F-Droid would otherwise flag.
+- The store description is plain text derived from the README.
 
 ## [0.7.0] - 2026-11-30
 
@@ -275,7 +280,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/rvoidex7/r7crypto/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/rvoidex7/r7crypto/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/rvoidex7/r7crypto/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/rvoidex7/r7crypto/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/rvoidex7/r7crypto/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/rvoidex7/r7crypto/compare/v0.4.0...v0.5.0
