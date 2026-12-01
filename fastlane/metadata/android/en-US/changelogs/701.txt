@@ -1,0 +1,5 @@
+Added: A signed universal Android APK is built, verified and attached to every tagged GitHub release. The Play .aab remains a Console upload.
+Added: Fastlane store metadata shared by Play and F-Droid: descriptions, icon, feature graphic and screenshots.
+Changed: The Android app label and store name are r7crypto; the in-app heading stays r7 Crypto Lab.
+
+Full notes: https://github.com/rvoidex7/r7crypto/blob/v0.7.1/CHANGELOG.md
