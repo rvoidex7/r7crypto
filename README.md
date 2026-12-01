@@ -49,6 +49,14 @@ cargo run --release
 Local web builds and the full quality gate (`./scripts/check.sh`) are documented in
 [Build and Release](https://rvoidex7.github.io/r7notes/Projects/r7crypto/Build-and-Release).
 
+## Mirrors
+
+GitHub is the primary repository: releases, CI and the web app live here. A
+mirror is kept on
+[Codeberg](https://codeberg.org/rvoidex7/r7crypto); issues and pull requests are
+welcome on either site. Releases are published on GitHub only, and Codeberg
+carries the same tags while its README links back to the GitHub releases.
+
 ## GUI Tabs
 
 The header selects the active entropy source (RNG Arena) and, when supported,
