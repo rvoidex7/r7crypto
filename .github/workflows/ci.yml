@@ -148,7 +148,7 @@ jobs:
           node-version: 22
 
       # CHANGELOG.md is the only source; the Fastlane text is a generated
-      # artifact shared by Play, F-Droid and IzzyOnDroid.
+      # artifact shared by Play and F-Droid.
       - name: Test the metadata generator
         run: node --test scripts/generate-store-metadata.test.mjs
 

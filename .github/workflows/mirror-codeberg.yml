@@ -1,0 +1,76 @@
+name: Mirror to Codeberg
+
+# GitHub stays authoritative. This mirrors main and the version tags to
+# Codeberg so the repository has a second home without a second source of
+# truth.
+#
+# The push deliberately has no --force. If Codeberg has a commit that GitHub
+# does not (for example a pull request merged there), the push fails and the
+# run turns red. Merging that work back into main is a manual step; silently
+# overwriting it would delete contributions.
+#
+# Releases stay on GitHub. Codeberg receives the tags, and the README links to
+# the GitHub releases page.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  schedule:
+    # Daily safety net for a missed push event.
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+# One mirror at a time. Never cancel a run mid-push.
+concurrency:
+  group: mirror-codeberg
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    name: Push main and tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CODEBERG_USER: rvoidex7
+      CODEBERG_REPO: r7crypto
+      # A missing or rejected token must fail, not wait for a prompt.
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Check out the full history and tags
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Push main and tags
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CODEBERG_TOKEN:-}" ]; then
+            echo "::error::CODEBERG_TOKEN is not set. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          # Tag pushes check out a detached HEAD. Mirroring always starts from
+          # the current main, so fetch it explicitly in every event.
+          git fetch origin main --tags
+          git checkout -B main origin/main
+
+          # Keep the token out of the remote URL and the logs. The credential
+          # store lives in the runner's home, not in the checkout.
+          git config --global credential.helper store
+          printf 'protocol=https\nhost=codeberg.org\nusername=%s\npassword=%s\n\n' \
+            "$CODEBERG_USER" "$CODEBERG_TOKEN" | git credential approve
+
+          git remote add codeberg "https://codeberg.org/${CODEBERG_USER}/${CODEBERG_REPO}.git"
+
+          # Fast-forward only: a rejected push means Codeberg has commits we
+          # do not. Fail visibly instead of erasing them.
+          git push codeberg main --tags

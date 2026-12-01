@@ -32,6 +32,13 @@ android {
         }
     }
 
+    // Google's dependency blob is encrypted for Google only, so it is noise
+    // for F-Droid (and for anyone auditing the APK).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     // The native libraries come from cargo-ndk, not from Gradle/CMake.
     sourceSets {
         getByName("main") {

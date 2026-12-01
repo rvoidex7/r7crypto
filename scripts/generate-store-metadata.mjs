@@ -4,7 +4,7 @@
  *
  * This is the established Fastlane pattern: CHANGELOG.md is the only source,
  * and `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` is a
- * generated artifact shared by Play, F-Droid and IzzyOnDroid. Nothing here
+ * generated artifact shared by Play and F-Droid. Nothing here
  * summarises or rewrites prose. It copies Keep a Changelog bullet points in
  * order, fits them into the 500-character store budget, and adds a stable,
  * tag-pinned "Full notes" footer. `--check` makes CI reject a stale artifact.

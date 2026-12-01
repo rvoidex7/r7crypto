@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- A signed universal Android APK (`arm64-v8a` + `x86_64`) is built, verified
+  and attached to every tagged GitHub release by
+  `.github/workflows/build-android.yml`. The Play `.aab` remains a separate
+  Console upload.
+- Fastlane store metadata for Play and F-Droid: title, short and
+  full descriptions, 512×512 icon, feature graphic and phone screenshots.
+- `.github/workflows/mirror-codeberg.yml` mirrors `main` and tags to Codeberg.
+  GitHub stays authoritative; the push has no `--force`, so divergence fails
+  visibly. Releases stay GitHub-only.
+
+### Changed
+- Android release artifacts disable Google's dependency-info blob, which
+  F-Droid would otherwise flag.
+
 ## [0.7.0] - 2026-11-30
 
 ### Added

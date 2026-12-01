@@ -8,6 +8,11 @@ Please be respectful and constructive in all interactions. See [CODE_OF_CONDUCT.
 
 ## How to contribute
 
+GitHub is the authoritative repository. Issues and pull requests are welcome on
+[GitHub](https://github.com/rvoidex7/r7crypto) or
+[Codeberg](https://codeberg.org/rvoidex7/r7crypto); CI runs on GitHub only, and
+work merged on Codeberg is brought back into `main` before the mirror runs again.
+
 ### Reporting bugs
 
 1. Check [Issues](https://github.com/rvoidex7/r7crypto/issues) for an existing report.
@@ -68,7 +73,7 @@ r7crypto/
 ├── Trunk.toml       Web build configuration
 ├── examples/        Runnable API examples
 ├── scripts/         Local gate, browser smoke and store-metadata generator
-├── fastlane/        Generated store metadata (Play, F-Droid, IzzyOnDroid)
+├── fastlane/        Generated store metadata (Play and F-Droid)
 └── tests/           Integration and headless UI tests
 ```
 
