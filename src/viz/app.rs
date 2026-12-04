@@ -163,7 +163,7 @@ impl Default for R7CryptoApp {
             learn_input: String::from("Hello"),
             entropy_process: EntropyProcess::new(),
             nist_process: NistProcess::new(),
-            avalanche_input: String::from("r7 Crypto Lab Avalanche Benchmark"),
+            avalanche_input: String::from("r7crypto avalanche demo message!"),
             avalanche_bit: 0,
             avalanche_result: None,
             avalanche_stats: None,
@@ -387,7 +387,7 @@ impl R7CryptoApp {
             icon.id(),
             egui::vec2(HEADER_ICON_SIZE, HEADER_ICON_SIZE),
         )));
-        ui.heading("r7 Crypto Lab");
+        ui.heading("r7crypto");
     }
 
     /// The four outward links. They live on their own row so the header keeps

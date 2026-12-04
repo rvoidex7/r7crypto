@@ -12,7 +12,7 @@ use egui_kittest::Harness;
 use r7crypto::crypto::AvalancheAnalyzer;
 use r7crypto::viz::{R7CryptoApp, Tab};
 
-const DEFAULT_MESSAGE: &str = "r7 Crypto Lab Avalanche Benchmark";
+const DEFAULT_MESSAGE: &str = "r7crypto avalanche demo message!";
 
 fn avalanche_harness() -> Harness<'static, R7CryptoApp> {
     Harness::builder()

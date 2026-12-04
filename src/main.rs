@@ -1,4 +1,4 @@
-//! r7 Crypto Lab - GUI Application
+//! r7crypto - GUI Application
 
 // Release builds are a desktop program, not a console tool: without this,
 // double-clicking the .exe on Windows opens a terminal window behind the GUI.
@@ -16,7 +16,7 @@ fn main() -> Result<(), eframe::Error> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([900.0, 700.0])
             .with_min_inner_size([700.0, 500.0])
-            .with_title("r7 Crypto Lab")
+            .with_title("r7crypto")
             // Wayland takes the taskbar icon from the .desktop file that
             // matches this app id; the window icon alone is ignored there.
             .with_app_id("r7crypto")
@@ -25,7 +25,7 @@ fn main() -> Result<(), eframe::Error> {
     };
 
     eframe::run_native(
-        "r7 Crypto Lab",
+        "r7crypto",
         options,
         Box::new(|_cc| Ok(Box::new(R7CryptoApp::default()))),
     )

@@ -1,1 +1,1 @@
-Interactive cryptography workbench with pluggable entropy sources
+Entropy sources, quality tests, and cryptography demonstrations

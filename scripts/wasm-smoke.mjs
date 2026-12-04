@@ -25,7 +25,7 @@ const DIST = path.join(ROOT, 'dist');
 // logs a known error that must be reported. Without this, a broken listener
 // would make every smoke run look green.
 const selfTest = process.argv.includes('--self-test');
-const SELF_TEST_HTML = `<!doctype html><title>r7 Crypto Lab</title>
+const SELF_TEST_HTML = `<!doctype html><title>r7crypto</title>
 <canvas id="r7crypto_canvas" width="64" height="64"></canvas>
 <script>console.error('SMOKE_SELF_TEST');</script>`;
 const MIME = {
@@ -238,7 +238,7 @@ async function main() {
         returnByValue: true,
       });
       const state = probe.result.value;
-      if (state.title !== 'r7 Crypto Lab') errors.push(`unexpected title: ${state.title}`);
+      if (state.title !== 'r7crypto') errors.push(`unexpected title: ${state.title}`);
       if (!state.canvas || state.width === 0 || state.height === 0) {
         errors.push(`canvas missing or not sized: ${JSON.stringify(state)}`);
       }

@@ -1,15 +1,14 @@
 <p align="center">
-  <img src="assets/icons/128x128.png" width="96" alt="r7 Crypto Lab icon">
+  <img src="assets/icons/128x128.png" width="96" alt="r7crypto icon">
 </p>
 
-<h1 align="center">r7 Crypto Lab</h1>
+<h1 align="center">r7crypto</h1>
 
 <p align="center"><em>Learn · Try · Verify · Make it visible</em></p>
 
 <p align="center"><img src="https://img.shields.io/badge/rust-%23000000.svg?style=for-the-badge&logo=rust&logoColor=white" alt="Rust"> <img src="https://img.shields.io/github/license/rvoidex7/r7crypto?style=for-the-badge" alt="License"> <img src="https://github.com/rvoidex7/r7crypto/actions/workflows/ci.yml/badge.svg?style=for-the-badge" alt="CI"></p>
 
-An interactive cryptography workbench built on a pluggable entropy framework,
-with quality testing, visualization and **interactive educational tools**.
+r7crypto lets you run entropy sources, quality tests, and cryptography demonstrations, then inspect the code and results behind them.
 
 **Documentation:** architecture, design decisions, dependencies, build/CI and roadmap are in [r7notes / r7crypto](https://rvoidex7.github.io/r7notes/Projects/r7crypto).
 

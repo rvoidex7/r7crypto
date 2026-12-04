@@ -147,7 +147,7 @@ fn learn_xor_utf8_preserves_multibyte_characters() {
 #[test]
 fn sha256_strict_avalanche_criterion_is_near_50_percent() {
     // Mean over 200 single-bit flips follows Binomial(256, 0.5).
-    let stats = AvalancheAnalyzer::analyze_sha256(b"r7 Crypto Lab Avalanche Benchmark");
+    let stats = AvalancheAnalyzer::analyze_sha256(b"r7crypto avalanche demo message!");
     assert!(
         (stats.mean_flip_percentage - 50.0).abs() < 3.0,
         "SHA-256 mean avalanche should be ~50%, got {:.2}%",

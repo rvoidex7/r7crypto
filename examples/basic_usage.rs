@@ -6,7 +6,7 @@ use r7crypto::entropy::{EntropySource, SystemEntropy};
 use r7crypto::quality::QualityMetrics;
 
 fn main() {
-    println!("=== r7 Crypto Lab - Basic Usage ===\n");
+    println!("=== r7crypto - Basic Usage ===\n");
 
     let mut entropy = SystemEntropy::new();
     println!("Using entropy source: {}", entropy.name());
@@ -18,7 +18,7 @@ fn main() {
 
     println!("\n--- Stream Cipher Example ---");
     let mut cipher = StreamCipher::new(SystemEntropy::new());
-    let plaintext = b"Hello, r7 Crypto Lab!";
+    let plaintext = b"Hello, r7crypto!";
     let ciphertext = cipher.process(plaintext);
     println!("Plaintext:  {}", String::from_utf8_lossy(plaintext));
     println!("Ciphertext: {}", hex::encode(&ciphertext));

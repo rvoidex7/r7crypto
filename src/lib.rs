@@ -1,4 +1,4 @@
-//! # r7 Crypto Lab
+//! # r7crypto
 //!
 //! Library first, optional GUI. See
 //! [Architecture](https://rvoidex7.github.io/r7notes/Projects/r7crypto/Architecture).
@@ -82,7 +82,7 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
     };
 
     if let Err(err) = eframe::run_native(
-        "r7 Crypto Lab",
+        "r7crypto",
         options,
         Box::new(|_cc| Ok(Box::new(crate::viz::R7CryptoApp::default()))),
     ) {

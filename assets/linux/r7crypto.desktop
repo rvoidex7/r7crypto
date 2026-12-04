@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=r7 Crypto Lab
-GenericName=Cryptography Lab
-Comment=Explore, test and visualize cryptographic entropy sources
+Name=r7crypto
+GenericName=Cryptography
+Comment=Run entropy sources, quality tests, and cryptography demonstrations
 Exec=r7crypto
 Icon=r7crypto
 Terminal=false

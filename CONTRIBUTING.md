@@ -1,4 +1,4 @@
-# Contributing to r7 Crypto Lab
+# Contributing to r7crypto
 
 Thanks for your interest in contributing. This file covers the repository workflow. The engineering notes — architecture, dependencies, build/CI, roadmap — are in [r7notes / r7crypto](https://rvoidex7.github.io/r7notes/Projects/r7crypto).
 

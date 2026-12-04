@@ -1,5 +1,4 @@
-An interactive cryptography workbench built on a pluggable entropy framework,
-with quality testing, visualization and interactive educational tools.
+r7crypto lets you run entropy sources, quality tests, and cryptography demonstrations, then inspect the code and results behind them.
 
 Documentation:  https://rvoidex7.github.io/r7notes/Projects/r7crypto
 FOSS (Free and Open-Source Software): https://github.com/rvoidex7/r7crypto
