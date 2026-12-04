@@ -2,7 +2,7 @@
   <img src="assets/icons/128x128.png" width="96" alt="r7crypto icon">
 </p>
 
-<h1 align="center">r7crypto</h1>
+<h1 align="center">r7crypto (beta)</h1>
 
 <p align="center"><em>Learn · Try · Verify · Make it visible</em></p>
 
@@ -26,18 +26,21 @@ r7crypto lets you run entropy sources, quality tests, and cryptography demonstra
 
 ## Quick Start
 
-### Try it in the browser
+### Use it in the browser
 
-Open <https://rvoidex7.github.io/r7crypto/> — no installation needed. A note can also open a specific screen, for example [Learn NIST Frequency](https://rvoidex7.github.io/r7crypto/#/learn/nist-frequency).
+Open <https://rvoidex7.github.io/r7crypto/> — no installation needed.
+
+### Android
+<a href="https://play.google.com/store/apps/details?id=com.rvoidex7.r7crypto" target="_blank">
+<img width="199" height="77" alt="playstore(2)" src="https://github.com/user-attachments/assets/4b5b8a37-4552-49f6-af59-b5bf6b9a26ea" />
+</a>
+or download the APK from the Releases
 
 ### Download a desktop binary
 
 Every release has Linux (`.tar.gz`) and Windows (`.zip`) builds on the
 [releases page](https://github.com/rvoidex7/r7crypto/releases). Unzip and run
-`r7crypto` / `r7crypto.exe`; no Rust toolchain is needed. The Android build
-lives in the repository and is documented in
-[Android Build](https://rvoidex7.github.io/r7notes/Projects/r7crypto/Android-Build),
-but no store build is published yet.
+`r7crypto` / `r7crypto.exe`; no Rust toolchain is needed.
 
 ### Build from source
 
@@ -50,11 +53,11 @@ Local web builds and the full quality gate (`./scripts/check.sh`) are documented
 
 ## Mirrors
 
-GitHub is the primary repository: releases, CI and the web app live here. A
-mirror is kept on
-[Codeberg](https://codeberg.org/rvoidex7/r7crypto); issues and pull requests are
-welcome on either site. Releases are published on GitHub only, and Codeberg
-carries the same tags while its README links back to the GitHub releases.
+Issues and pull requests are accepted on both GitHub and Codeberg, although CI and releases are only on github.
+
+- GitHub: https://github.com/rvoidex7/r7crypto
+- Codeberg: https://codeberg.org/rvoidex7/r7crypto
+
 
 ## GUI Tabs
 
