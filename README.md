@@ -114,13 +114,14 @@ The framework measures:
 
 - **Shannon Entropy**: Average information content (max: 8.0 bits/byte)
 - **Min-Entropy**: Conservative estimate based on most probable outcome
-- **Chi-Square**: Tests uniformity of byte distribution
+- **Chi-Square**: Tests byte-distribution uniformity (r7crypto's own check)
 - **NIST SP 800-22 Tests**: Industry-standard randomness tests
   - Frequency Test
+  - Block Frequency Test
   - Runs Test
   - Longest Run Test
   - Serial Test
-  - Chi-Square Test
+  - Cumulative Sums Test
 
 ## Contributing
 

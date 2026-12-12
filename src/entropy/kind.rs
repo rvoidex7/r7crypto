@@ -70,7 +70,7 @@ impl SourceKind {
             Self::Biased => {
                 "Biased coin. The frequency test fails as soon as P(1) drifts from 0.5."
             }
-            Self::Counter => "0, 1, 2, … 255. A perfect histogram with zero predictability.",
+            Self::Counter => "0, 1, 2, … 255. A perfect histogram, but fully predictable.",
         }
     }
 

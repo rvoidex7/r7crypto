@@ -663,6 +663,10 @@ impl R7CryptoApp {
         }
 
         ui.add_space(SECTION_GAP);
+        ui.colored_label(
+            egui::Color32::from_rgb(220, 160, 30),
+            "Demo only: the passphrase is hashed with SHA-256 for simplicity, not hardened for real passwords.",
+        );
         ui.collapsing("How ChaCha20 differs from plain XOR", |ui| {
             ui.label(
                 "• A plain XOR one-time pad is malleable: flipping one ciphertext \
